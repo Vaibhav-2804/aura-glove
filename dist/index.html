@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AURA — Wearable Robotics</title>
+<meta name="description" content="Explore AURA-M, a wearable AI copilot for hand and arm movement. Move the 3D glove with your own hand, record gestures and explore its control loop.">
+<meta name="theme-color" content="#030809">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="preload" href="./images/aura.webp" as="image">
+<link rel="preload" href="./fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./studio.css?v=3">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5M7.5 4.5l9 5"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M7.5 4.6 20 12 7.5 19.4Z" fill="currentColor" stroke-width="1.8"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+ <symbol id="enter" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+ <symbol id="exit" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M9 21v-6H3m12 6v-6h6"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+ <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></symbol>
+ <symbol id="drag" viewBox="0 0 24 24"><path d="M8 7C4 8 2 9.5 2 12c0 3 4 5 10 5s10-2 10-5c0-2-2-4-6-5M12 3v18M5 7l3 0-1 3"/></symbol>
+ <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+ <symbol id="scan" viewBox="0 0 24 24"><path d="M2 12h20M3 7V3h4m10 0h4v4M3 17v4h4m10 0h4v-4M9 7h6M9 17h6"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8Z"/><path d="M12 7v6M12 16v.5"/></symbol>
+ <symbol id="mouse" viewBox="0 0 24 32"><rect x="3" y="1.5" width="18" height="29" rx="9"/><path class="wheel" d="M12 8v5"/></symbol>
+ <symbol id="prev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+ <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10 22 6v12l-6-4"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+ <symbol id="spin" viewBox="0 0 24 24"><path d="M6 8C3 9 2 10 2 12s4 5 10 5 10-2 10-5c0-1.5-1.5-3-4-4M9 5l3-2 3 2v5l-3 2-3-2zM12 12V7L9 5m3 2 3-2"/></symbol>
+ <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></symbol>
+ <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+ <symbol id="trace" viewBox="0 0 24 24"><path d="M2 18c4 0 5-11 10-11s5 11 10 11M2 12c4 0 6-9 10-9M3 22c4 0 7-9 9-9s5 8 9 8"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+</svg>
+<header id="header">
+ <a class="brand" href="#overview" aria-label="AURA home"><img src="./mark.svg" alt="">AURA</a>
+ <nav id="nav" aria-label="Primary">
+  <a href="#overview" aria-current="page">Overview</a>
+  <a href="#technology">Technology</a>
+  <a href="#motion">Motion Lab</a>
+  <a href="#research">Research</a>
+ </nav>
+ <div class="utilities">
+  <button type="button" class="openStudio" aria-haspopup="dialog" aria-label="Open Hand Studio"><svg><use href="#camera"/></svg><span>Hand Studio</span></button>
+  <button type="button" class="sound" aria-pressed="false" aria-label="Toggle sound"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="audioState">Sound off</span></button>
+  <span class="divider"></span>
+  <button type="button" class="expand icon" aria-label="Enter fullscreen" title="Enter fullscreen"><svg><use href="#enter"/></svg></button>
+  <button type="button" id="menuToggle" class="icon" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><svg><use href="#menu"/></svg></button>
+ </div>
+</header>
+<main>
+<section class="hero" id="overview" aria-labelledby="heroTitle" data-slide="0">
+ <div class="art">
+  <div class="depth">
+   <img src="./images/aura.webp" alt="AURA concept glove with articulated graphite finger plates, cyan sensor lines and a forearm computer." fetchpriority="high">
+   <svg class="signals" viewBox="0 0 1672 941" aria-hidden="true">
+    <path pathLength="1" d="M1242 507 C1165 455 1120 295 1017 226 Q953 169 868 131 L742 86"/>
+    <path pathLength="1" d="M1242 507 C1155 448 1098 335 955 261 Q867 239 728 205"/>
+    <path pathLength="1" d="M1234 519 C1146 471 1068 470 908 334 Q848 312 744 297"/>
+   </svg>
+   <button class="spot" data-part="2" aria-label="Inspect finger tracking" style="--x:50.7%;--y:15.6%"><svg><use href="#plus"/></svg><span>Finger tracking</span></button>
+   <button class="spot" data-part="3" aria-label="Inspect motion sensing" style="--x:61.6%;--y:38.3%"><svg><use href="#plus"/></svg><span>Motion sensing</span></button>
+   <button class="spot" data-part="0" aria-label="Inspect edge computing" style="--x:78.7%;--y:58.3%"><svg><use href="#plus"/></svg><span>Edge computing</span></button>
+  </div>
+ </div>
+ <canvas class="field" aria-hidden="true"></canvas>
+ <div class="intro">
+  <div class="kicker"><span class="ticks"><i></i><i></i><i></i><i></i></span><span id="tagline">Wearable robotics</span></div>
+  <h1 id="heroTitle"><span class="sr">AURA</span>
+   <svg viewBox="0 0 614 116" aria-hidden="true" class="wordmark" fill="currentColor">
+    <path d="M0 114 60 10C63.6 3.4 68 1 75.5 1S87 3.4 91 10l60 104h-25L75.5 24 25 114Z"/>
+    <path d="M159 3h22v61c0 22 9 31 39 31h9c29 0 39-9 39-31V3h22v63c0 34-19 49-59 49h-13c-40 0-59-15-59-49Z"/>
+    <path d="M320 3h87c30 0 44 13 44 36 0 19-10 31-30 35l36 40h-29l-34-38h-52v38h-22V56h86c16 0 22-5 22-17s-6-16-22-16h-86Z"/>
+    <path d="M463 114 523 10C527 3.4 531 1 538.5 1S550 3.4 554 10l60 104h-25l-50.5-90-50.5 90Z"/>
+   </svg>
+  </h1>
+  <p id="description" aria-live="polite">A wearable AI copilot designed to assist hand and arm movement.</p>
+  <div class="actions">
+   <a class="pill main" id="explore" href="#technology"><svg><use href="#cube"/></svg>Explore in 3D</a>
+   <button class="watch" id="watch"><span><svg><use href="#play"/></svg></span>Play demo</button>
+  </div>
+ </div>
+ <div class="heroFoot">
+  <a href="#technology" class="scroll"><svg viewBox="0 0 24 32"><use href="#mouse"/></svg>Scroll to explore</a>
+  <div class="carousel" aria-label="Product close-ups" role="group">
+   <span class="index" aria-live="polite">01</span><span class="track"><b></b></span><span>03</span>
+   <button aria-label="Previous view" id="previous" class="circle"><svg><use href="#prev"/></svg></button>
+   <button aria-label="Next view" id="nextSlide" class="circle"><svg><use href="#next"/></svg></button>
+  </div>
+ </div>
+</section>
+<div id="experience">
+ <div class="workspace">
+  <div class="viewer" id="viewer" data-mode="tech">
+   <div class="surface" tabindex="0" role="group" aria-label="3D wearable. Drag or use arrow keys to rotate. Pinch or use plus and minus to zoom.">
+    <button class="tag" aria-label="Edge computing"><svg><use href="#plus"/></svg></button>
+    <button class="tag" aria-label="Computer vision"><svg><use href="#plus"/></svg></button>
+    <button class="tag" aria-label="Finger tracking"><svg><use href="#plus"/></svg></button>
+    <button class="tag" aria-label="Motion sensing"><svg><use href="#plus"/></svg></button>
+    <button class="tag" aria-label="Safety controller"><svg><use href="#plus"/></svg></button>
+   </div>
+   <div class="view-controls">
+    <div class="modes">
+     <button id="autoSpin" aria-pressed="false"><svg><use href="#spin"/></svg>Spin</button>
+     <button id="exploded" aria-pressed="false"><svg><use href="#layers"/></svg>Explode</button>
+     <button id="xray" aria-pressed="false"><svg><use href="#scan"/></svg>X-ray</button>
+    </div>
+    <div class="zooms">
+     <button class="icon" aria-label="Zoom out" title="Zoom out" id="out"><svg><use href="#minus"/></svg></button>
+     <button class="icon" aria-label="Zoom in" title="Zoom in" id="in"><svg><use href="#plus"/></svg></button>
+     <button class="icon" aria-label="Reset model" title="Reset model" id="reset"><svg><use href="#reset-icon"/></svg></button>
+    </div>
+   </div>
+   <div class="hint"><svg><use href="#drag"/></svg>Drag to rotate</div>
+  </div>
+ </div>
+ <section id="technology" class="panel" aria-labelledby="tech-heading">
+  <div class="panel-content">
+   <div class="eyebrow">Technology</div>
+   <h2 id="tech-heading">Inside AURA</h2>
+   <p class="summary">Select a component to see how the proposed wearable would sense and interpret a movement.</p>
+   <div class="parts">
+    <details><summary>Edge computing</summary><p>A Raspberry Pi 5 would process camera and motion data on the device. It proposes a named action, such as “grasp”, for a separate controller to check.</p></details>
+    <details><summary>Computer vision</summary><p>A wrist camera would locate the target object and observe the hand. If the view becomes unclear, the system should pause and ask for clarification.</p></details>
+    <details><summary>Finger tracking</summary><p>MediaPipe would estimate finger positions from camera frames. Comparing the pose before and after a request helps check whether a grasp actually occurred.</p></details>
+    <details><summary>Motion sensing</summary><p>An inertial measurement unit would track acceleration and rotation. That information helps the system compare wrist movement with the camera’s view.</p></details>
+    <details><summary>Safety controller</summary><p>A dedicated microcontroller checks each action against a permitted list. Its output defaults to off. Try the safety stop in the Motion Lab to see how a request is blocked.</p></details>
+   </div>
+   <a href="#motion" class="textlink">Try the motion lab</a>
+  </div>
+ </section>
+ <section id="motion" class="panel" aria-labelledby="motion-heading">
+  <div class="panel-content">
+   <div class="eyebrow">Interactive simulation</div>
+   <h2 id="motion-heading">Motion Lab</h2>
+   <p class="summary">Pick an action and run the sequence, or drag the slider to move the fingers yourself.</p>
+   <button class="lab-studio openStudio" aria-haspopup="dialog"><svg><use href="#camera"/></svg>Control with your camera</button>
+   <div class="pose-switch" role="group" aria-label="Simulated action">
+    <button aria-pressed="true" data-pose="grasp">Grasp</button>
+    <button aria-pressed="false" data-pose="release">Release</button>
+    <button aria-pressed="false" data-pose="press">Key press</button>
+    <button aria-pressed="false" data-pose="point">Point</button>
+   </div>
+   <div class="label"><label for="flex">Motion progress</label><output for="flex" id="percent">0%</output></div>
+   <input id="flex" type="range" min="0" max="100" value="0" step="1">
+   <div class="lab-actions">
+    <button class="pill main" id="run"><svg><use href="#play"/></svg><span>Run motion</span></button>
+    <button class="stop" id="halt" aria-pressed="false"><svg><use href="#stop"/></svg><span>Safety stop</span></button>
+   </div>
+   <div class="readout" role="status"><span id="state">Ready</span><p id="reason">The simulated controller checks each request before the hand moves.</p></div>
+  </div>
+ </section>
+</div>
+<section id="research" aria-labelledby="research-heading">
+ <div class="research-intro">
+  <div class="eyebrow">Research</div>
+  <h2 id="research-heading">The AURA-M<br>project</h2>
+  <p class="summary">AI-Driven Unified Robotic Assistance for Human Motion is a student engineering project at REVA University’s School of Electrical and Electronics Engineering.</p>
+ </div>
+ <div class="questions">
+  <details open><summary>What is the team exploring?</summary><p>Can a wearable understand a task like picking up a cup, guide a hand through an approved action and check the result? The proposed tests range from object handling to writing and pressing individual piano keys.</p></details>
+  <details><summary>How would the safety controller work?</summary><p>Only a separate microcontroller can authorise a supported action. It must reject unknown commands and keep the output off if a stop is pressed or the connection is lost. The proposed muscle stimulation interface is intended for supervised lab research.</p></details>
+  <details><summary>What about visual accessibility?</summary><p>A separate audio mode would describe nearby objects and where they are in relation to the user. This mode would keep movement assistance switched off.</p></details>
+  <details><summary>What has been validated?</summary><p>The project report outlines a design and an evaluation plan. Task completion, response time, repeatability and fault handling still need controlled testing. The visuals and motion sequences here are illustrative. They show no clinical or measured performance results.</p></details>
+ </div>
+</section>
+</main>
+<footer><a class="brand" href="#overview" aria-label="AURA home"><img src="./mark.svg" alt="">AURA</a><span>AURA-M &nbsp; / &nbsp; Research concept</span><a href="#overview">Back to top</a></footer>
+<dialog id="demo" aria-labelledby="demoTitle">
+ <div class="demo-top"><span class="eyebrow">AURA-M &nbsp; / &nbsp; Concept demo</span><button class="circle" id="closeDemo" aria-label="Close demo" autofocus><svg><use href="#close"/></svg></button></div>
+ <div class="movie"></div>
+ <div class="captions"><h2 id="demoTitle">Sense the hand</h2><p id="demoText">The camera and motion sensor estimate the starting pose.</p></div>
+ <div class="transport">
+  <button id="playDemo" class="icon" aria-label="Pause demo"><svg><use href="#pause"/></svg></button>
+  <input type="range" id="seek" aria-label="Demo position" min="0" max="18" step=".05" value="0">
+  <span id="clock">0:00 / 0:18</span>
+ </div>
+</dialog>
+<dialog id="studio" aria-label="Hand Studio">
+ <div class="studio-head">
+  <h2><img src="./mark.svg" alt="" width="32">Hand Studio</h2>
+  <button id="leaveStudio" class="circle" aria-label="Close Hand Studio" autofocus><svg><use href="#close"/></svg></button>
+ </div>
+ <div class="studio-layout">
+  <div class="stage">
+   <div class="stage-model"></div>
+   <div class="stage-top">
+    <span class="gesture-label" id="gestureLabel">Preview</span>
+    <button id="trails" aria-pressed="true"><svg><use href="#trace"/></svg>Trails</button>
+   </div>
+   <div class="finishes" role="group" aria-label="Glove finish">
+    <button data-finish="graphite" title="Graphite" aria-label="Graphite finish" style="--swatch:#506271" aria-pressed="true"></button>
+    <button data-finish="pearl" title="Pearl" aria-label="Pearl finish" style="--swatch:#ede8fc" aria-pressed="false"></button>
+    <button data-finish="copper" title="Copper" aria-label="Copper finish" style="--swatch:#d9854c" aria-pressed="false"></button>
+    <span id="finishName">Graphite</span>
+   </div>
+  </div>
+  <div class="desk">
+   <div class="source-switch" role="group" aria-label="Hand controls">
+    <button id="cameraMode" aria-pressed="true"><svg><use href="#camera"/></svg>Camera</button>
+    <button id="manualMode" aria-pressed="false"><svg><use href="#sliders"/></svg>Manual</button>
+   </div>
+   <div id="cameraPanel">
+    <div class="monitor" id="monitor" data-state="off">
+     <div class="monitor-guide">
+      <svg class="palm" viewBox="0 0 160 140" aria-hidden="true">
+       <g stroke="#55f5ee" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45" fill="none">
+        <path d="M81 125 61 105 42 98 29 83 15 77 M81 125 58 71 50 46 44 28 41 14 M58 71 80 66 81 40 82 20 82 6 M80 66 100 72 109 48 113 32 117 19 M100 72 117 82 129 67 139 57 145 48 M117 82 81 125"/>
+        <path opacity=".3" d="M61 105 58 71 42 98 M61 105 80 66 81 125 100 72 61 105 M80 66 117 82"/>
+       </g>
+       <g fill="#b5fffa" id="palmNodes"></g>
+      </svg>
+     </div>
+     <div id="previewFrame" hidden><video autoplay id="feed" aria-label="Mirrored camera preview" muted playsinline></video><canvas id="skeleton" aria-hidden="true"></canvas></div>
+     <span id="feedBadge">Camera off</span>
+    </div>
+    <progress id="trackerProgress" max="100" value="0" hidden aria-label="Loading hand tracker"></progress>
+    <p class="tracking-text" id="cameraState" role="status">Hold one hand in view and move your fingers to control the 3D glove.</p>
+    <button id="toggleCamera" class="pill main"><svg><use href="#camera"/></svg><span>Enable camera</span></button>
+    <p class="privacy"><svg><use href="#lock"/></svg>Video stays on this device. Closing the studio turns the camera off.</p>
+   </div>
+   <div id="manualPanel" hidden>
+    <div class="manual-intro">Adjust each finger or start with a pose.</div>
+    <div class="manual-presets" role="group" aria-label="Hand poses">
+     <button data-sign="open" aria-pressed="true">Open</button>
+     <button data-sign="fist" aria-pressed="false">Fist</button>
+     <button data-sign="peace" aria-pressed="false">Peace</button>
+     <button data-sign="point" aria-pressed="false">Point</button>
+    </div>
+    <div id="mixers"></div>
+   </div>
+   <div class="capture">
+    <div class="capture-head"><h3>Motion replay</h3><span id="captureTime">5 seconds</span></div>
+    <p class="capture-help" id="captureHelp">Capture joint movements only. The clip clears when you close the studio.</p>
+    <button id="returnToLive" class="textlink" hidden>Return to live tracking</button>
+    <div id="recordBar" hidden><div></div></div>
+    <input type="range" id="scrub" aria-label="Recorded motion timeline" value="0" min="0" max="5000" step="1" hidden>
+    <div class="capture-actions">
+     <button id="capture" disabled><span class="record-dot"></span><span id="captureLabel">Record motion</span></button>
+     <button id="replay" disabled><svg><use href="#play"/></svg><span>Replay</span></button>
+     <button id="discard" title="Delete motion" aria-label="Delete motion" hidden><svg><use href="#trash"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </div>
+</dialog>
+<script type="module" src="./main.js?v=3"></script>
+</body></html>

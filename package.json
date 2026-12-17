@@ -1,0 +1,23 @@
+{
+  "name": "aura-motion",
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.2.6",
+    "@fontsource-variable/space-grotesk": "5.2.6",
+    "@fontsource/dm-mono": "5.2.6",
+    "@tensorflow-models/hand-pose-detection": "2.0.1",
+    "@tensorflow/tfjs-backend-cpu": "4.22.0",
+    "@tensorflow/tfjs-backend-wasm": "4.22.0",
+    "@tensorflow/tfjs-converter": "4.22.0",
+    "@tensorflow/tfjs-core": "4.22.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "scripts": {
+    "bundle-tracker": "esbuild src/tracker.js --bundle --platform=browser --format=iife --minify --legal-comments=linked --outfile=dist/vision/worker.js",
+    "test": "node tests/movement.mjs && node tests/tracking.mjs"
+  },
+  "type": "module"
+}

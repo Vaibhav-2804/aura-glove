@@ -1,0 +1,5 @@
+The hand detector and landmark models are Google MediaPipe Hands (full).
+https://tfhub.dev/mediapipe/tfjs-model/handpose_3d/detector/full/1
+https://tfhub.dev/mediapipe/tfjs-model/handpose_3d/landmark/full/1
+The tracking worker includes TensorFlow.js and TensorFlow.js hand-pose-detection.
+Copyright Google LLC. Distributed under Apache License 2.0. See LICENSE.txt.
